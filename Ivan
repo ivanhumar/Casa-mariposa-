@@ -1,0 +1,303 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Contrato de Renta - Casa Mariposa</title>
+    <style>
+        /* CSS para el contrato y el fondo */
+        body {
+            font-family: Arial, sans-serif;
+            margin: 0;
+            padding: 20px;
+            background-color: #f4f4f4;
+        }
+        .container {
+            max-width: 800px;
+            margin: 0 auto;
+            padding: 30px;
+            background-color: white;
+            box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+        }
+        /* Estilos del Fondo de Mariposa para el PDF */
+        #contrato-contenido {
+            padding: 30px;
+            position: relative;
+            background-color: white; 
+            /* REEMPLAZA ESTA URL CON LA RUTA DE TU IMAGEN DE MARIPOSA */
+            background-image: url('URL_DE_TU_IMAGEN_MARIPOSA.jpg'); 
+            background-repeat: no-repeat;
+            background-position: center bottom;
+            background-size: contain; 
+            min-height: 1100px; /* Alto mínimo para simular una página A4 en pantalla */
+        }
+        .header {
+            text-align: center;
+            margin-bottom: 20px;
+        }
+        .logo-placeholder {
+            width: 150px;
+            height: 50px;
+            margin: 0 auto 10px;
+            border: 2px dashed #ccc;
+            line-height: 46px;
+            font-weight: bold;
+            color: #666;
+            font-size: 0.8em;
+        }
+        h1, h2 {
+            text-align: center;
+            color: #333;
+        }
+        label {
+            display: block;
+            margin-bottom: 5px;
+            font-weight: bold;
+        }
+        input[type="text"], input[type="date"], input[type="number"] {
+            width: 100%;
+            padding: 8px;
+            margin-bottom: 15px;
+            box-sizing: border-box;
+            border: 1px solid #ccc;
+            border-radius: 4px;
+        }
+        .two-column {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 20px;
+        }
+        .rules-section {
+            margin-top: 20px;
+        }
+        .rules-list {
+            list-style: disc;
+            margin-left: 20px;
+            padding-left: 0;
+            line-height: 1.5;
+        }
+        .signature-area {
+            margin-top: 50px;
+            display: flex;
+            justify-content: space-around;
+        }
+        .signature-box {
+            width: 45%;
+            text-align: center;
+            border-top: 1px solid #000;
+            padding-top: 5px;
+            font-size: 0.9em;
+        }
+        .legend {
+            margin-top: 20px;
+            font-style: italic;
+            font-size: 0.8em;
+            text-align: justify;
+            border-top: 1px dashed #ccc;
+            padding-top: 10px;
+        }
+        button {
+            padding: 10px 20px;
+            background-color: #007BFF;
+            color: white;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            margin-top: 20px;
+            margin-right: 10px;
+        }
+        button:hover {
+            background-color: #0056b3;
+        }
+        /* Clase para evitar que los botones se impriman en el PDF */
+        .no-print {
+            display: none !important;
+        }
+
+        /* Fuerza la impresión de fondos en html2pdf.js */
+        /* Esto es a veces necesario, aunque html2pdf lo maneja con su configuración */
+        @media print {
+            #contrato-contenido {
+                -webkit-print-color-adjust: exact;
+                color-adjust: exact;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        <div id="contrato-contenido">
+            <div class="header">
+                <div class="logo-placeholder">
+                    LOGO CASA MARIPOSA
+                </div>
+                <h1>CONTRATO DE RENTA - CASA MARIPOSA</h1>
+                <p>Calle Tasteota #3 Bahía de Kino Sonora</p>
+                <p>Este contrato de renta se celebra entre el propietario de Casa Mariposa (**Arrendador**) y el huésped (**Arrendatario**), según los siguientes términos y condiciones:</p>
+            </div>
+
+            <form id="contrato-form">
+                <h2>Datos de la Renta</h2>
+                <div>
+                    <label for="nombre">Nombre Completo del Arrendatario (Cliente):</label>
+                    <input type="text" id="nombre" name="nombre" placeholder="Ej. Silva Esquer Gloria Cecilia" required>
+                </div>
+                <div>
+                    <label for="direccion">Dirección del Arrendatario:</label>
+                    <input type="text" id="direccion" name="direccion" placeholder="Ej. Calle Chapala 164B" required>
+                </div>
+                <div class="two-column">
+                    <div>
+                        <label for="telefono">Teléfono Contacto:</label>
+                        <input type="text" id="telefono" name="telefono" placeholder="Ej. 631 192 8368" required>
+                    </div>
+                    <div>
+                        <label>Fechas de Renta:</label>
+                        <input type="date" id="fecha_inicio" name="fecha_inicio" title="Fecha de Entrada" required>
+                        <input type="date" id="fecha_fin" name="fecha_fin" title="Fecha de Salida" required>
+                    </div>
+                </div>
+                <div class="two-column">
+                    <div>
+                        <label for="noches">Número de noches:</label>
+                        <input type="number" id="noches" name="noches" placeholder="Ej. 2" required>
+                    </div>
+                    <div>
+                        <label for="deposito">Depósito/Anticipo (\$):</label>
+                        <input type="number" id="deposito" name="deposito" placeholder="Ej. 800" required>
+                    </div>
+                </div>
+                <div>
+                    <label for="precio_total">Precio total (\$):</label>
+                    <input type="number" id="precio_total" name="precio_total" placeholder="Ej. 5000" required>
+                </div>
+            </form>
+
+            <div class="rules-section">
+                <h2>Reglas Generales y Condiciones</h2>
+                <ul class="rules-list">
+                    <li>Horario de entrada: **12:00 PM** | Horario de salida: **4:00 PM**</li>
+                    <li>El pago total de la renta debe cubrirse un día antes de la fecha de entrada, solo por transferencia.</li>
+                    <li>El depósito de garantía (\$800) se devolverá en un máximo de **56 horas (tres días)** después de la salida.</li>
+                    <li>Máximo de **10 personas** en la casa. Costo extra por persona adicional: \$300 (previa autorización).</li>
+                    <li>**No se permiten fiestas**, eventos o música a volumen alto.</li>
+                    <li>No se admiten personas ajenas a la reserva.</li>
+                    <li>No nos hacemos responsables por fallas de luz o agua causadas por CFE o Agua de Hermosillo.</li>
+                    <li>No mover muebles dentro ni fuera de la casa.</li>
+                    <li>Las puertas deben mantenerse cerradas cuando el aire acondicionado esté encendido.</li>
+                    <li>**No fumar** dentro de la casa, solo en áreas exteriores permitidas.</li>
+                    <li>No se permiten mascotas.</li>
+                </ul>
+
+                <h3>Reglas de Uso de la Piscina:</h3>
+                <ul class="rules-list">
+                    <li>La piscina tiene 1.30 m de profundidad. Niños menores de 5 años deben usar chaleco salvavidas y estar bajo la supervisión de un adulto.</li>
+                    <li>Es obligatorio enjuagarse antes de entrar a la piscina.</li>
+                    <li>No usar bloqueador solar o aceites antes de entrar al agua.</li>
+                    <li>Prohibido correr, empujar o saltar dentro de la piscina.</li>
+                    <li>En caso de daño a la piscina, el huésped cubrirá el costo de reparación.</li>
+                </ul>
+
+                <h3>Check-out y Responsabilidades:</h3>
+                <ul class="rules-list">
+                    <li>Enviar un mensaje o llamar al contacto una hora antes de la salida para la entrega de la casa.</li>
+                    <li>Apagar luces, minisplits y cerrar puertas al salir.</li>
+                    <li>Sacar toda la basura y depositarla en el bote correspondiente.</li>
+                    <li>Los huéspedes son responsables de sus pertenencias personales. No nos hacemos responsables por pérdidas o robos.</li>
+                    <li>Devolver llaves, controles de minisplit y TV (en caso de extravío, costo de reposición: \$600 cada uno).</li>
+                </ul>
+            </div>
+
+            <h2>Firma</h2>
+            <p style="font-size: small; text-align: center;">Leído y aceptado en Hermosillo, Sonora, a <span id="fecha-firma">31 de julio 2025</span></p>
+
+            <div class="signature-area">
+                <div class="signature-box">
+                    Iván Bernardo González Humar (Arrendador)
+                </div>
+                <div class="signature-box">
+                    <span id="firma-arrendatario">____________________________________</span> (Arrendatario)
+                </div>
+            </div>
+
+            <p class="legend">
+                *Al recibir el contrato digital, el huésped acepta las condiciones establecidas en el mismo, así como los lineamientos de uso y estancia en Casa Mariposa. El contrato generado digitalmente será considerado **válido** para ambas partes de **común acuerdo**.
+            </p>
+        </div>
+        
+        <button onclick="generarPDF()">Generar y Descargar PDF</button>
+        <button onclick="generarLinkGoogleCalendar()">Crear Evento en Google Calendar</button>
+
+    </div>
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js"></script>
+    
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+             // Establecer la fecha de firma actual
+            const now = new Date();
+            const options = { day: 'numeric', month: 'long', year: 'numeric' };
+            document.getElementById('fecha-firma').textContent = now.toLocaleDateString('es-ES', options);
+        });
+        
+        /**
+         * Función para generar y descargar el PDF
+         * Requiere la biblioteca html2pdf.js
+         */
+        function generarPDF() {
+            const element = document.getElementById('contrato-contenido');
+            
+            // 1. Obtener y preparar el nombre del cliente para la firma
+            const nombreCliente = document.getElementById('nombre').value || 'Cliente sin nombre';
+            document.getElementById('firma-arrendatario').textContent = nombreCliente;
+
+            // 2. Configuración para el PDF
+            var opt = {
+                margin: 10,
+                filename: `Contrato_Renta_Mariposa_${nombreCliente.replace(/\s/g, '_')}.pdf`,
+                image: { type: 'jpeg', quality: 0.98 },
+                html2canvas: { scale: 2 },
+                jsPDF: { unit: 'mm', format: 'a4', orientation: 'portrait' }
+            };
+            
+            // 3. Generar y descargar el PDF
+            html2pdf().from(element).set(opt).save();
+
+            // 4. (Opcional) Restaurar la línea si el PDF se genera correctamente
+            // setTimeout(() => {
+            //     if (!document.getElementById('nombre').value) {
+            //          document.getElementById('firma-arrendatario').textContent = '____________________________________';
+            //     }
+            // }, 1000); 
+        }
+
+        /**
+         * Función para generar el link de Google Calendar
+         */
+        function generarLinkGoogleCalendar() {
+            const nombre = document.getElementById('nombre').value;
+            const fechaInicio = document.getElementById('fecha_inicio').value;
+            const fechaFin = document.getElementById('fecha_fin').value;
+            
+            if (!nombre || !fechaInicio || !fechaFin) {
+                alert("Por favor, rellene el nombre y las fechas de la renta para generar el evento de calendario.");
+                return;
+            }
+
+            // Asumiendo check-in a las 12:00 PM del día de inicio
+            const startDateTime = fechaInicio.replace(/-/g, '') + 'T120000';
+            // Asumiendo check-out a las 4:00 PM del día de fin
+            const endDateTime = fechaFin.replace(/-/g, '') + 'T160000';
+            
+            const title = encodeURIComponent(`Renta Casa Mariposa - ${nombre}`);
+            const location = encodeURIComponent('Calle Tasteota #3 Bahía de Kino Sonora');
+            const details = encodeURIComponent(`CONTRATO DIGITAL VÁLIDO.\nArrendatario: ${nombre}\nTeléfono: ${document.getElementById('telefono').value}\nDirección: ${document.getElementById('direccion').value}\nNoches: ${document.getElementById('noches').value}\nDepósito: $${document.getElementById('deposito').value}\nPrecio Total: $${document.getElementById('precio_total').value}\n\nEntrada: 12:00 PM\nSalida: 4:00 PM`);
+            
+            const calendarUrl = `https://www.google.com/calendar/render?action=TEMPLATE&text=${title}&dates=${startDateTime}/${endDateTime}&details=${details}&location=${location}`;
+            
+            window.open(calendarUrl, '_blank');
+        }
+    </script>
+</body>
+</html>
